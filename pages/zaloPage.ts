@@ -1,18 +1,13 @@
 import { BrowserContext, Page } from "@playwright/test";
 
-export class HomePage {
+export class ZaloPage {
   readonly page: Page;
 
   constructor(page: Page) {
     this.page = page;
   }
 
-  // locator
-  zaloButton = () => this.page.locator('a[href*="tel"]');
-
-  async goto() {
-    await this.page.goto("https://zalo.me/hadibeauty");
-  }
+  zaloButton = () => this.page.locator('a[href*="zalo.me"]');
 
   async clickZalo(context: BrowserContext) {
     const [newPage] = await Promise.all([

@@ -7,10 +7,6 @@ export class BasePage {
     await this.page.goto(url);
   }
 
-  async goto(url = "https://zalo.me/hadibeauty") {
-    await this.page.goto(url);
-  }
-
   async click(locator: string) {
     await this.page.click(locator);
   }
