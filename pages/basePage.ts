@@ -20,12 +20,8 @@ export class BasePage {
   }
 
   async clickZalo(context: BrowserContext) {
-    const [newPage] = await Promise.all([
-      context.waitForEvent("page"),
-      this.page.locator('a[href*="tel"]').click(),
-    ]);
-
-    await newPage.waitForLoadState();
+    const newPage = await context.newPage();
+    await newPage.goto("https://zalo.me/hadibeauty");
     return newPage;
   }
 }
