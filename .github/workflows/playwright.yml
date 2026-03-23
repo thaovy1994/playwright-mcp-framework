@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     timeout-minutes: 10
-    runs-on: ubuntu-lates, windowns-Latest
+    runs-on: ubuntu-latest, windowns-Latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,3 +27,46 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+  test-e2e:
+    name: Run E2E Tests (Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BROWSER: "chromium"
+      RETRIES: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+      - name: Run E2E tests on Chrome
+        run: npx playwright test
+        env:
+          #Lấy pass từ Github Secrets
+          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+          BASE_URL: "https://staging.example.com"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-e2e-report
+          path: playwright-report/
+          retention-days: 30
+
+  test-api:
+    name: Run API Tests
+    runs-on: ubuntu-latest
+    env:
+      API_TIMEOUT: 5000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Run API tests
+        run: npx playwright test tests/api

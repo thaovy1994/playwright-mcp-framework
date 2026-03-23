@@ -1,4 +1,4 @@
-import { BrowserContext, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 
 export class BasePage {
   constructor(protected page: Page) {}
@@ -13,11 +13,5 @@ export class BasePage {
 
   async fill(locator: string, text: string) {
     await this.page.fill(locator, text);
-  }
-
-  async clickZalo(context: BrowserContext) {
-    const newPage = await context.newPage();
-    await newPage.goto("https://zalo.me/hadibeauty");
-    return newPage;
   }
 }

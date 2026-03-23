@@ -1,19 +1,19 @@
-// import { Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 
-// export class LoginPage {
-//   constructor(private page: Page) {}
+export class LoginPage {
+  constructor(private page: Page) {}
 
-//   username = "#username";
-//   password = "#password";
-//   loginBtn = "#login";
+  phoneInput = () => this.page.locator('input[name="phone"]');
+  passwordInput = () => this.page.locator('input[name="password"]');
+  loginButton = () => this.page.getByRole("button", { name: "ĐĂNG NHẬP" });
 
-//   async goto() {
-//     await this.page.goto("https://example.com/login");
-//   }
+  //   async goto() {
+  //     await this.page.goto("https://example.com/login");
+  //   }
 
-//   async login(user: string, pass: string) {
-//     await this.page.fill(this.username, user);
-//     await this.page.fill(this.password, pass);
-//     await this.page.click(this.loginBtn);
-//   }
-// }
+  //   async login(phoneNumber: string, password: string) {
+  //     await this.page.fill(this.phoneInput(), phoneNumber);
+  //     await this.page.fill(this.passwordInput(), pass);
+  //     await this.page.click(this.loginBtn);
+  //   }
+}
